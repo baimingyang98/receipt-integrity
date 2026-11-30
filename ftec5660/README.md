@@ -25,6 +25,10 @@ python project.py run --db review.sqlite --month 2026-11 --claims claims.xlsx --
 
 The active sheet or CSV needs `claim_id`, `category`, `date` and `amount`. An optional `receipt_ref` matches an image's filename without its extension. Without a reference, the workflow can match a unique combination of `merchant`, date and amount. The [example policy](examples/policy.json) maps categories to HKD limits. `python project.py --help` lists the commands for recording a clerk's disposition and exporting a saved run.
 
+## Hong Kong receipt follow-up
+
+[Read the real-receipt experiment and setup instructions](HK_EXPERIMENT.md). The HK intake profile can retry local bilingual OCR and optionally call a local Qwen3-VL model for unresolved fields. The workflow keeps model-supplied fields in the clerk’s review queue. The hosted DeepSeek adapter is an explicit alternative.
+
 ## Reproduce the experiment
 
 The [protocol](PROTOCOL.txt) specifies a 240-claim synthetic batch. The [follow-up protocol](REPAIR_PROTOCOL.txt) specifies the OCR label fix and a fresh batch. The [evaluation directory](evaluation/) contains results, labels and per-claim outcomes. Use Tesseract with English OCR and DejaVu Sans Mono to reproduce the image conditions.

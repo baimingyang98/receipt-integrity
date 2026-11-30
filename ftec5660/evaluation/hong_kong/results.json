@@ -1,0 +1,518 @@
+{
+  "development": {
+    "template": {
+      "photos": 3,
+      "fields": {
+        "date": {
+          "present": 2,
+          "absent": 1,
+          "exact": 0,
+          "wrong": 0,
+          "missing": 2,
+          "false_fill": 0,
+          "blank": 1
+        },
+        "total": {
+          "present": 3,
+          "absent": 0,
+          "exact": 0,
+          "wrong": 0,
+          "missing": 3,
+          "false_fill": 0,
+          "blank": 0
+        },
+        "receipt_number": {
+          "present": 2,
+          "absent": 1,
+          "exact": 0,
+          "wrong": 0,
+          "missing": 2,
+          "false_fill": 0,
+          "blank": 1
+        }
+      },
+      "eligible_all_core": 2,
+      "correct_all_core": 0,
+      "manual_review": 3,
+      "model_calls": 0,
+      "model_failures": 0,
+      "model_proposals": 0,
+      "model_proposals_correct": 0,
+      "model_fields_unresolved": 0,
+      "elapsed_seconds": 4.27
+    },
+    "hk_first": {
+      "photos": 3,
+      "fields": {
+        "date": {
+          "present": 2,
+          "absent": 1,
+          "exact": 2,
+          "wrong": 0,
+          "missing": 0,
+          "false_fill": 0,
+          "blank": 1
+        },
+        "total": {
+          "present": 3,
+          "absent": 0,
+          "exact": 2,
+          "wrong": 0,
+          "missing": 1,
+          "false_fill": 0,
+          "blank": 0
+        },
+        "receipt_number": {
+          "present": 2,
+          "absent": 1,
+          "exact": 1,
+          "wrong": 0,
+          "missing": 1,
+          "false_fill": 0,
+          "blank": 1
+        }
+      },
+      "eligible_all_core": 2,
+      "correct_all_core": 0,
+      "manual_review": 3,
+      "model_calls": 0,
+      "model_failures": 0,
+      "model_proposals": 0,
+      "model_proposals_correct": 0,
+      "model_fields_unresolved": 0,
+      "elapsed_seconds": 4.44
+    },
+    "hk_adaptive": {
+      "photos": 3,
+      "fields": {
+        "date": {
+          "present": 2,
+          "absent": 1,
+          "exact": 2,
+          "wrong": 0,
+          "missing": 0,
+          "false_fill": 0,
+          "blank": 1
+        },
+        "total": {
+          "present": 3,
+          "absent": 0,
+          "exact": 2,
+          "wrong": 0,
+          "missing": 1,
+          "false_fill": 0,
+          "blank": 0
+        },
+        "receipt_number": {
+          "present": 2,
+          "absent": 1,
+          "exact": 1,
+          "wrong": 0,
+          "missing": 1,
+          "false_fill": 0,
+          "blank": 1
+        }
+      },
+      "eligible_all_core": 2,
+      "correct_all_core": 0,
+      "manual_review": 3,
+      "model_calls": 0,
+      "model_failures": 0,
+      "model_proposals": 0,
+      "model_proposals_correct": 0,
+      "model_fields_unresolved": 0,
+      "elapsed_seconds": 9.03
+    },
+    "routed_vlm": {
+      "photos": 3,
+      "fields": {
+        "date": {
+          "present": 2,
+          "absent": 1,
+          "exact": 2,
+          "wrong": 0,
+          "missing": 0,
+          "false_fill": 1,
+          "blank": 0
+        },
+        "total": {
+          "present": 3,
+          "absent": 0,
+          "exact": 2,
+          "wrong": 1,
+          "missing": 0,
+          "false_fill": 0,
+          "blank": 0
+        },
+        "receipt_number": {
+          "present": 2,
+          "absent": 1,
+          "exact": 1,
+          "wrong": 0,
+          "missing": 1,
+          "false_fill": 1,
+          "blank": 0
+        }
+      },
+      "eligible_all_core": 2,
+      "correct_all_core": 0,
+      "manual_review": 3,
+      "model_calls": 3,
+      "model_failures": 0,
+      "model_proposals": 3,
+      "model_proposals_correct": 0,
+      "model_fields_unresolved": 1,
+      "elapsed_seconds": 88.75,
+      "median_model_seconds": 30.25
+    }
+  },
+  "holdout": {
+    "template": {
+      "photos": 4,
+      "fields": {
+        "date": {
+          "present": 2,
+          "absent": 2,
+          "exact": 0,
+          "wrong": 0,
+          "missing": 2,
+          "false_fill": 0,
+          "blank": 2
+        },
+        "total": {
+          "present": 4,
+          "absent": 0,
+          "exact": 0,
+          "wrong": 0,
+          "missing": 4,
+          "false_fill": 0,
+          "blank": 0
+        },
+        "receipt_number": {
+          "present": 2,
+          "absent": 2,
+          "exact": 0,
+          "wrong": 0,
+          "missing": 2,
+          "false_fill": 0,
+          "blank": 2
+        }
+      },
+      "eligible_all_core": 2,
+      "correct_all_core": 0,
+      "manual_review": 4,
+      "model_calls": 0,
+      "model_failures": 0,
+      "model_proposals": 0,
+      "model_proposals_correct": 0,
+      "model_fields_unresolved": 0,
+      "elapsed_seconds": 7.43
+    },
+    "hk_first": {
+      "photos": 4,
+      "fields": {
+        "date": {
+          "present": 2,
+          "absent": 2,
+          "exact": 1,
+          "wrong": 0,
+          "missing": 1,
+          "false_fill": 0,
+          "blank": 2
+        },
+        "total": {
+          "present": 4,
+          "absent": 0,
+          "exact": 2,
+          "wrong": 0,
+          "missing": 2,
+          "false_fill": 0,
+          "blank": 0
+        },
+        "receipt_number": {
+          "present": 2,
+          "absent": 2,
+          "exact": 0,
+          "wrong": 0,
+          "missing": 2,
+          "false_fill": 0,
+          "blank": 2
+        }
+      },
+      "eligible_all_core": 2,
+      "correct_all_core": 0,
+      "manual_review": 4,
+      "model_calls": 0,
+      "model_failures": 0,
+      "model_proposals": 0,
+      "model_proposals_correct": 0,
+      "model_fields_unresolved": 0,
+      "elapsed_seconds": 8.36
+    },
+    "hk_adaptive": {
+      "photos": 4,
+      "fields": {
+        "date": {
+          "present": 2,
+          "absent": 2,
+          "exact": 1,
+          "wrong": 0,
+          "missing": 1,
+          "false_fill": 0,
+          "blank": 2
+        },
+        "total": {
+          "present": 4,
+          "absent": 0,
+          "exact": 2,
+          "wrong": 0,
+          "missing": 2,
+          "false_fill": 0,
+          "blank": 0
+        },
+        "receipt_number": {
+          "present": 2,
+          "absent": 2,
+          "exact": 0,
+          "wrong": 0,
+          "missing": 2,
+          "false_fill": 0,
+          "blank": 2
+        }
+      },
+      "eligible_all_core": 2,
+      "correct_all_core": 0,
+      "manual_review": 4,
+      "model_calls": 0,
+      "model_failures": 0,
+      "model_proposals": 0,
+      "model_proposals_correct": 0,
+      "model_fields_unresolved": 0,
+      "elapsed_seconds": 15.96
+    },
+    "routed_vlm": {
+      "photos": 4,
+      "fields": {
+        "date": {
+          "present": 2,
+          "absent": 2,
+          "exact": 1,
+          "wrong": 1,
+          "missing": 0,
+          "false_fill": 0,
+          "blank": 2
+        },
+        "total": {
+          "present": 4,
+          "absent": 0,
+          "exact": 4,
+          "wrong": 0,
+          "missing": 0,
+          "false_fill": 0,
+          "blank": 0
+        },
+        "receipt_number": {
+          "present": 2,
+          "absent": 2,
+          "exact": 0,
+          "wrong": 1,
+          "missing": 1,
+          "false_fill": 1,
+          "blank": 1
+        }
+      },
+      "eligible_all_core": 2,
+      "correct_all_core": 0,
+      "manual_review": 4,
+      "model_calls": 4,
+      "model_failures": 0,
+      "model_proposals": 5,
+      "model_proposals_correct": 2,
+      "model_fields_unresolved": 4,
+      "elapsed_seconds": 111.93,
+      "median_model_seconds": 27.91
+    }
+  },
+  "all": {
+    "template": {
+      "photos": 7,
+      "fields": {
+        "date": {
+          "present": 4,
+          "absent": 3,
+          "exact": 0,
+          "wrong": 0,
+          "missing": 4,
+          "false_fill": 0,
+          "blank": 3
+        },
+        "total": {
+          "present": 7,
+          "absent": 0,
+          "exact": 0,
+          "wrong": 0,
+          "missing": 7,
+          "false_fill": 0,
+          "blank": 0
+        },
+        "receipt_number": {
+          "present": 4,
+          "absent": 3,
+          "exact": 0,
+          "wrong": 0,
+          "missing": 4,
+          "false_fill": 0,
+          "blank": 3
+        }
+      },
+      "eligible_all_core": 4,
+      "correct_all_core": 0,
+      "manual_review": 7,
+      "model_calls": 0,
+      "model_failures": 0,
+      "model_proposals": 0,
+      "model_proposals_correct": 0,
+      "model_fields_unresolved": 0,
+      "elapsed_seconds": 11.7
+    },
+    "hk_first": {
+      "photos": 7,
+      "fields": {
+        "date": {
+          "present": 4,
+          "absent": 3,
+          "exact": 3,
+          "wrong": 0,
+          "missing": 1,
+          "false_fill": 0,
+          "blank": 3
+        },
+        "total": {
+          "present": 7,
+          "absent": 0,
+          "exact": 4,
+          "wrong": 0,
+          "missing": 3,
+          "false_fill": 0,
+          "blank": 0
+        },
+        "receipt_number": {
+          "present": 4,
+          "absent": 3,
+          "exact": 1,
+          "wrong": 0,
+          "missing": 3,
+          "false_fill": 0,
+          "blank": 3
+        }
+      },
+      "eligible_all_core": 4,
+      "correct_all_core": 0,
+      "manual_review": 7,
+      "model_calls": 0,
+      "model_failures": 0,
+      "model_proposals": 0,
+      "model_proposals_correct": 0,
+      "model_fields_unresolved": 0,
+      "elapsed_seconds": 12.81
+    },
+    "hk_adaptive": {
+      "photos": 7,
+      "fields": {
+        "date": {
+          "present": 4,
+          "absent": 3,
+          "exact": 3,
+          "wrong": 0,
+          "missing": 1,
+          "false_fill": 0,
+          "blank": 3
+        },
+        "total": {
+          "present": 7,
+          "absent": 0,
+          "exact": 4,
+          "wrong": 0,
+          "missing": 3,
+          "false_fill": 0,
+          "blank": 0
+        },
+        "receipt_number": {
+          "present": 4,
+          "absent": 3,
+          "exact": 1,
+          "wrong": 0,
+          "missing": 3,
+          "false_fill": 0,
+          "blank": 3
+        }
+      },
+      "eligible_all_core": 4,
+      "correct_all_core": 0,
+      "manual_review": 7,
+      "model_calls": 0,
+      "model_failures": 0,
+      "model_proposals": 0,
+      "model_proposals_correct": 0,
+      "model_fields_unresolved": 0,
+      "elapsed_seconds": 24.99
+    },
+    "routed_vlm": {
+      "photos": 7,
+      "fields": {
+        "date": {
+          "present": 4,
+          "absent": 3,
+          "exact": 3,
+          "wrong": 1,
+          "missing": 0,
+          "false_fill": 1,
+          "blank": 2
+        },
+        "total": {
+          "present": 7,
+          "absent": 0,
+          "exact": 6,
+          "wrong": 1,
+          "missing": 0,
+          "false_fill": 0,
+          "blank": 0
+        },
+        "receipt_number": {
+          "present": 4,
+          "absent": 3,
+          "exact": 1,
+          "wrong": 1,
+          "missing": 2,
+          "false_fill": 2,
+          "blank": 1
+        }
+      },
+      "eligible_all_core": 4,
+      "correct_all_core": 0,
+      "manual_review": 7,
+      "model_calls": 7,
+      "model_failures": 0,
+      "model_proposals": 8,
+      "model_proposals_correct": 2,
+      "model_fields_unresolved": 5,
+      "elapsed_seconds": 200.69,
+      "median_model_seconds": 28.08
+    }
+  },
+  "metadata": {
+    "provider": "local",
+    "private_predictions_published": false,
+    "timing": "OCR arms show total path time. Routed VLM shows additional model time only.",
+    "ocr": "Tesseract 5.5.0 with English and Traditional Chinese fast language data",
+    "vlm": "Qwen3-VL-2B-Instruct Q4_K_M with Q8_0 image projector",
+    "llama_cpp": "b12858 / bf062c601",
+    "model_hub_revision": "52d6c8ffea26cc873ac5ad116f8631268d7eb503",
+    "model_sha256": "089d75c52f4b7ffc56ba998ffc50aae89fcafc755f9e7208aacca281dca6c2ae",
+    "image_projector_sha256": "f9a68fabba69c3b81e153367b2c7521030b0fa8bb0de400c9599c8e6725f9c82",
+    "cpu_threads": 2,
+    "model_image_token_limit": 1024,
+    "external_vision_api_calls": 0,
+    "protocol_sha256": "cb9c9a899d3a7a6c2fd5ae012f0b3038eb9c82db88f2935d8d0e31aa808f3946"
+  }
+}

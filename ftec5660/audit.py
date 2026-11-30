@@ -89,6 +89,9 @@ def review(claims, receipts, caps, history=None, full=True):
                  f"{len(possible)} receipt candidates by {method}.")
         else:
             doc = receipts[possible[0]]
+            proposals = doc.reading.get("model_proposals")
+            if proposals:
+                flag("model_field_verification", f"Check proposed fields against the source receipt: {', '.join(sorted(proposals))}.")
             if not doc.date or doc.total is None:
                 flag("unreadable_fields", "Printed date or total could not be read.")
             else:

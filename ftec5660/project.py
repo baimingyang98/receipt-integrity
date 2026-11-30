@@ -169,6 +169,11 @@ def main():
     for name in ("db", "month", "claims", "receipts", "policy", "out"):
         run_parser.add_argument("--" + name, required=True)
     run_parser.add_argument("--ocr-lang", default="eng")
+    run_parser.add_argument("--ocr-profile", choices=("template", "hong-kong"), default="template")
+    run_parser.add_argument("--tessdata-dir", type=Path, help="Directory containing eng and chi_tra for Hong Kong OCR")
+    run_parser.add_argument("--vision-provider", choices=("none", "local", "deepseek"), default="none",
+                            help="Opt in to a model for unresolved fields; deepseek sends images to its API")
+    run_parser.add_argument("--llama-endpoint", default="http://127.0.0.1:8767")
     run_parser.add_argument("--workers", type=int, choices=range(1, 13), default=4)
     rec = sub.add_parser("record", help="Record a clerk's disposition in the audit register")
     for name in ("db", "run-id", "claim", "reviewer", "reason"):
@@ -181,7 +186,16 @@ def main():
     try:
         if args.command == "run":
             source = Path(args.receipts)
-            documents = read_images(source, args.ocr_lang, args.workers) if source.is_dir() else read_json_receipts(source)
+            if args.vision_provider != "none" and (args.ocr_profile != "hong-kong" or not source.is_dir()):
+                raise ValueError("A vision provider requires Hong Kong OCR and an image directory.")
+            if not source.is_dir():
+                documents = read_json_receipts(source)
+            elif args.ocr_profile == "hong-kong":
+                from hk_intake import choose_provider, read_hk_directory
+                provider = choose_provider(args.vision_provider, args.llama_endpoint)
+                documents = read_hk_directory(source, tessdata_dir=args.tessdata_dir, provider=provider)
+            else:
+                documents = read_images(source, args.ocr_lang, args.workers)
             claims = read_claims(args.claims)
             caps = read_policy(args.policy)
             db = connect(args.db)

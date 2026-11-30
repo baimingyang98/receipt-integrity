@@ -6,3 +6,6 @@
 *.sqlite-journal
 *.sqlite-shm
 *.sqlite-wal
+
+/hk-private/
+/hk-models/
