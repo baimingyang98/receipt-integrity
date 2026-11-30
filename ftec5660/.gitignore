@@ -1,0 +1,8 @@
+/ftec5660-demo-*/
+/dev-5660/
+/heldout-legacy/
+/heldout-revised/
+*.sqlite
+*.sqlite-journal
+*.sqlite-shm
+*.sqlite-wal

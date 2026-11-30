@@ -1,0 +1,1242 @@
+[
+  {
+    "claim": "NOV0212",
+    "kind": "policy_limit",
+    "field": ""
+  },
+  {
+    "claim": "NOV0188",
+    "kind": "batch_duplicate",
+    "field": ""
+  },
+  {
+    "claim": "NOV0038",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0210",
+    "kind": "policy_limit",
+    "field": ""
+  },
+  {
+    "claim": "NOV0120",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0025",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0028",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0046",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0109",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0001",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0140",
+    "kind": "single_edit",
+    "field": "total"
+  },
+  {
+    "claim": "NOV0108",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0144",
+    "kind": "single_edit",
+    "field": "subtotal"
+  },
+  {
+    "claim": "NOV0139",
+    "kind": "single_edit",
+    "field": "total"
+  },
+  {
+    "claim": "NOV0017",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0246",
+    "kind": "coordinated_edit",
+    "field": ""
+  },
+  {
+    "claim": "NOV0043",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0245",
+    "kind": "coordinated_edit",
+    "field": ""
+  },
+  {
+    "claim": "NOV0185",
+    "kind": "batch_duplicate",
+    "field": ""
+  },
+  {
+    "claim": "NOV0014",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0205",
+    "kind": "policy_limit",
+    "field": ""
+  },
+  {
+    "claim": "NOV0236",
+    "kind": "missing_receipt",
+    "field": ""
+  },
+  {
+    "claim": "NOV0242",
+    "kind": "coordinated_edit",
+    "field": ""
+  },
+  {
+    "claim": "NOV0039",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0228",
+    "kind": "claim_mismatch",
+    "field": ""
+  },
+  {
+    "claim": "NOV0147",
+    "kind": "single_edit",
+    "field": "subtotal"
+  },
+  {
+    "claim": "NOV0247",
+    "kind": "coordinated_edit",
+    "field": ""
+  },
+  {
+    "claim": "NOV0193",
+    "kind": "batch_duplicate",
+    "field": ""
+  },
+  {
+    "claim": "NOV0040",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0112",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0004",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0133",
+    "kind": "single_edit",
+    "field": "total"
+  },
+  {
+    "claim": "NOV0101",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0244",
+    "kind": "coordinated_edit",
+    "field": ""
+  },
+  {
+    "claim": "NOV0192",
+    "kind": "batch_duplicate",
+    "field": ""
+  },
+  {
+    "claim": "NOV0021",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0209",
+    "kind": "policy_limit",
+    "field": ""
+  },
+  {
+    "claim": "NOV0208",
+    "kind": "policy_limit",
+    "field": ""
+  },
+  {
+    "claim": "NOV0012",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0224",
+    "kind": "claim_mismatch",
+    "field": ""
+  },
+  {
+    "claim": "NOV0186",
+    "kind": "batch_duplicate",
+    "field": ""
+  },
+  {
+    "claim": "NOV0172",
+    "kind": "historical_duplicate",
+    "field": ""
+  },
+  {
+    "claim": "NOV0126",
+    "kind": "single_edit",
+    "field": "item"
+  },
+  {
+    "claim": "NOV0110",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0238",
+    "kind": "missing_receipt",
+    "field": ""
+  },
+  {
+    "claim": "NOV0013",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0216",
+    "kind": "policy_limit",
+    "field": ""
+  },
+  {
+    "claim": "NOV0200",
+    "kind": "batch_duplicate",
+    "field": ""
+  },
+  {
+    "claim": "NOV0096",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0235",
+    "kind": "missing_receipt",
+    "field": ""
+  },
+  {
+    "claim": "NOV0240",
+    "kind": "missing_receipt",
+    "field": ""
+  },
+  {
+    "claim": "NOV0103",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0189",
+    "kind": "batch_duplicate",
+    "field": ""
+  },
+  {
+    "claim": "NOV0033",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0170",
+    "kind": "historical_duplicate",
+    "field": ""
+  },
+  {
+    "claim": "NOV0075",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0061",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0119",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0089",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0085",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0160",
+    "kind": "single_edit",
+    "field": "service"
+  },
+  {
+    "claim": "NOV0102",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0168",
+    "kind": "historical_duplicate",
+    "field": ""
+  },
+  {
+    "claim": "NOV0121",
+    "kind": "single_edit",
+    "field": "item"
+  },
+  {
+    "claim": "NOV0146",
+    "kind": "single_edit",
+    "field": "subtotal"
+  },
+  {
+    "claim": "NOV0042",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0116",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0074",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0007",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0239",
+    "kind": "missing_receipt",
+    "field": ""
+  },
+  {
+    "claim": "NOV0173",
+    "kind": "historical_duplicate",
+    "field": ""
+  },
+  {
+    "claim": "NOV0195",
+    "kind": "batch_duplicate",
+    "field": ""
+  },
+  {
+    "claim": "NOV0072",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0054",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0057",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0230",
+    "kind": "claim_mismatch",
+    "field": ""
+  },
+  {
+    "claim": "NOV0030",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0237",
+    "kind": "missing_receipt",
+    "field": ""
+  },
+  {
+    "claim": "NOV0177",
+    "kind": "historical_duplicate",
+    "field": ""
+  },
+  {
+    "claim": "NOV0055",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0227",
+    "kind": "claim_mismatch",
+    "field": ""
+  },
+  {
+    "claim": "NOV0123",
+    "kind": "single_edit",
+    "field": "item"
+  },
+  {
+    "claim": "NOV0130",
+    "kind": "single_edit",
+    "field": "item"
+  },
+  {
+    "claim": "NOV0199",
+    "kind": "batch_duplicate",
+    "field": ""
+  },
+  {
+    "claim": "NOV0047",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0176",
+    "kind": "historical_duplicate",
+    "field": ""
+  },
+  {
+    "claim": "NOV0084",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0214",
+    "kind": "policy_limit",
+    "field": ""
+  },
+  {
+    "claim": "NOV0065",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0128",
+    "kind": "single_edit",
+    "field": "item"
+  },
+  {
+    "claim": "NOV0078",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0162",
+    "kind": "historical_duplicate",
+    "field": ""
+  },
+  {
+    "claim": "NOV0213",
+    "kind": "policy_limit",
+    "field": ""
+  },
+  {
+    "claim": "NOV0026",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0016",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0150",
+    "kind": "single_edit",
+    "field": "subtotal"
+  },
+  {
+    "claim": "NOV0044",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0206",
+    "kind": "policy_limit",
+    "field": ""
+  },
+  {
+    "claim": "NOV0009",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0067",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0161",
+    "kind": "historical_duplicate",
+    "field": ""
+  },
+  {
+    "claim": "NOV0174",
+    "kind": "historical_duplicate",
+    "field": ""
+  },
+  {
+    "claim": "NOV0056",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0076",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0225",
+    "kind": "claim_mismatch",
+    "field": ""
+  },
+  {
+    "claim": "NOV0059",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0132",
+    "kind": "single_edit",
+    "field": "total"
+  },
+  {
+    "claim": "NOV0233",
+    "kind": "missing_receipt",
+    "field": ""
+  },
+  {
+    "claim": "NOV0077",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0226",
+    "kind": "claim_mismatch",
+    "field": ""
+  },
+  {
+    "claim": "NOV0035",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0122",
+    "kind": "single_edit",
+    "field": "item"
+  },
+  {
+    "claim": "NOV0049",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0006",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0060",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0169",
+    "kind": "historical_duplicate",
+    "field": ""
+  },
+  {
+    "claim": "NOV0037",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0203",
+    "kind": "policy_limit",
+    "field": ""
+  },
+  {
+    "claim": "NOV0202",
+    "kind": "policy_limit",
+    "field": ""
+  },
+  {
+    "claim": "NOV0222",
+    "kind": "claim_mismatch",
+    "field": ""
+  },
+  {
+    "claim": "NOV0115",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0002",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0127",
+    "kind": "single_edit",
+    "field": "item"
+  },
+  {
+    "claim": "NOV0050",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0114",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0118",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0219",
+    "kind": "policy_limit",
+    "field": ""
+  },
+  {
+    "claim": "NOV0153",
+    "kind": "single_edit",
+    "field": "service"
+  },
+  {
+    "claim": "NOV0032",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0156",
+    "kind": "single_edit",
+    "field": "service"
+  },
+  {
+    "claim": "NOV0179",
+    "kind": "historical_duplicate",
+    "field": ""
+  },
+  {
+    "claim": "NOV0083",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0079",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0220",
+    "kind": "policy_limit",
+    "field": ""
+  },
+  {
+    "claim": "NOV0165",
+    "kind": "historical_duplicate",
+    "field": ""
+  },
+  {
+    "claim": "NOV0094",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0248",
+    "kind": "coordinated_edit",
+    "field": ""
+  },
+  {
+    "claim": "NOV0023",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0138",
+    "kind": "single_edit",
+    "field": "total"
+  },
+  {
+    "claim": "NOV0090",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0217",
+    "kind": "policy_limit",
+    "field": ""
+  },
+  {
+    "claim": "NOV0027",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0134",
+    "kind": "single_edit",
+    "field": "total"
+  },
+  {
+    "claim": "NOV0005",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0187",
+    "kind": "batch_duplicate",
+    "field": ""
+  },
+  {
+    "claim": "NOV0097",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0022",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0104",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0031",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0069",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0181",
+    "kind": "batch_duplicate",
+    "field": ""
+  },
+  {
+    "claim": "NOV0207",
+    "kind": "policy_limit",
+    "field": ""
+  },
+  {
+    "claim": "NOV0151",
+    "kind": "single_edit",
+    "field": "service"
+  },
+  {
+    "claim": "NOV0051",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0091",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0167",
+    "kind": "historical_duplicate",
+    "field": ""
+  },
+  {
+    "claim": "NOV0190",
+    "kind": "batch_duplicate",
+    "field": ""
+  },
+  {
+    "claim": "NOV0157",
+    "kind": "single_edit",
+    "field": "service"
+  },
+  {
+    "claim": "NOV0034",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0154",
+    "kind": "single_edit",
+    "field": "service"
+  },
+  {
+    "claim": "NOV0008",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0066",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0148",
+    "kind": "single_edit",
+    "field": "subtotal"
+  },
+  {
+    "claim": "NOV0048",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0020",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0243",
+    "kind": "coordinated_edit",
+    "field": ""
+  },
+  {
+    "claim": "NOV0106",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0129",
+    "kind": "single_edit",
+    "field": "item"
+  },
+  {
+    "claim": "NOV0198",
+    "kind": "batch_duplicate",
+    "field": ""
+  },
+  {
+    "claim": "NOV0196",
+    "kind": "batch_duplicate",
+    "field": ""
+  },
+  {
+    "claim": "NOV0229",
+    "kind": "claim_mismatch",
+    "field": ""
+  },
+  {
+    "claim": "NOV0184",
+    "kind": "batch_duplicate",
+    "field": ""
+  },
+  {
+    "claim": "NOV0232",
+    "kind": "missing_receipt",
+    "field": ""
+  },
+  {
+    "claim": "NOV0080",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0117",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0175",
+    "kind": "historical_duplicate",
+    "field": ""
+  },
+  {
+    "claim": "NOV0018",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0125",
+    "kind": "single_edit",
+    "field": "item"
+  },
+  {
+    "claim": "NOV0086",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0073",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0105",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0113",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0029",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0182",
+    "kind": "batch_duplicate",
+    "field": ""
+  },
+  {
+    "claim": "NOV0221",
+    "kind": "claim_mismatch",
+    "field": ""
+  },
+  {
+    "claim": "NOV0036",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0197",
+    "kind": "batch_duplicate",
+    "field": ""
+  },
+  {
+    "claim": "NOV0171",
+    "kind": "historical_duplicate",
+    "field": ""
+  },
+  {
+    "claim": "NOV0183",
+    "kind": "batch_duplicate",
+    "field": ""
+  },
+  {
+    "claim": "NOV0068",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0178",
+    "kind": "historical_duplicate",
+    "field": ""
+  },
+  {
+    "claim": "NOV0058",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0191",
+    "kind": "batch_duplicate",
+    "field": ""
+  },
+  {
+    "claim": "NOV0099",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0124",
+    "kind": "single_edit",
+    "field": "item"
+  },
+  {
+    "claim": "NOV0155",
+    "kind": "single_edit",
+    "field": "service"
+  },
+  {
+    "claim": "NOV0164",
+    "kind": "historical_duplicate",
+    "field": ""
+  },
+  {
+    "claim": "NOV0180",
+    "kind": "historical_duplicate",
+    "field": ""
+  },
+  {
+    "claim": "NOV0064",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0024",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0092",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0143",
+    "kind": "single_edit",
+    "field": "subtotal"
+  },
+  {
+    "claim": "NOV0107",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0223",
+    "kind": "claim_mismatch",
+    "field": ""
+  },
+  {
+    "claim": "NOV0231",
+    "kind": "missing_receipt",
+    "field": ""
+  },
+  {
+    "claim": "NOV0087",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0149",
+    "kind": "single_edit",
+    "field": "subtotal"
+  },
+  {
+    "claim": "NOV0159",
+    "kind": "single_edit",
+    "field": "service"
+  },
+  {
+    "claim": "NOV0095",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0063",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0098",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0082",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0135",
+    "kind": "single_edit",
+    "field": "total"
+  },
+  {
+    "claim": "NOV0218",
+    "kind": "policy_limit",
+    "field": ""
+  },
+  {
+    "claim": "NOV0137",
+    "kind": "single_edit",
+    "field": "total"
+  },
+  {
+    "claim": "NOV0145",
+    "kind": "single_edit",
+    "field": "subtotal"
+  },
+  {
+    "claim": "NOV0211",
+    "kind": "policy_limit",
+    "field": ""
+  },
+  {
+    "claim": "NOV0062",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0081",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0019",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0141",
+    "kind": "single_edit",
+    "field": "subtotal"
+  },
+  {
+    "claim": "NOV0111",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0015",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0142",
+    "kind": "single_edit",
+    "field": "subtotal"
+  },
+  {
+    "claim": "NOV0131",
+    "kind": "single_edit",
+    "field": "total"
+  },
+  {
+    "claim": "NOV0163",
+    "kind": "historical_duplicate",
+    "field": ""
+  },
+  {
+    "claim": "NOV0053",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0166",
+    "kind": "historical_duplicate",
+    "field": ""
+  },
+  {
+    "claim": "NOV0215",
+    "kind": "policy_limit",
+    "field": ""
+  },
+  {
+    "claim": "NOV0100",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0088",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0204",
+    "kind": "policy_limit",
+    "field": ""
+  },
+  {
+    "claim": "NOV0070",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0045",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0052",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0010",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0241",
+    "kind": "coordinated_edit",
+    "field": ""
+  },
+  {
+    "claim": "NOV0152",
+    "kind": "single_edit",
+    "field": "service"
+  },
+  {
+    "claim": "NOV0011",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0158",
+    "kind": "single_edit",
+    "field": "service"
+  },
+  {
+    "claim": "NOV0041",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0234",
+    "kind": "missing_receipt",
+    "field": ""
+  },
+  {
+    "claim": "NOV0136",
+    "kind": "single_edit",
+    "field": "total"
+  },
+  {
+    "claim": "NOV0003",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0093",
+    "kind": "clean",
+    "field": ""
+  },
+  {
+    "claim": "NOV0194",
+    "kind": "batch_duplicate",
+    "field": ""
+  },
+  {
+    "claim": "NOV0201",
+    "kind": "policy_limit",
+    "field": ""
+  },
+  {
+    "claim": "NOV0071",
+    "kind": "clean",
+    "field": ""
+  }
+]

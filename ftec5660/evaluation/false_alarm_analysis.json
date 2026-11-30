@@ -1,0 +1,580 @@
+[
+  {
+    "sample": "R0014",
+    "fields_different": [
+      "items"
+    ],
+    "expected": {
+      "items": [
+        "45.59",
+        "16.26"
+      ],
+      "subtotal": "61.85",
+      "service": "8.00",
+      "total": "69.85"
+    },
+    "ocr": {
+      "items": [
+        "16.26"
+      ],
+      "subtotal": "61.85",
+      "service": "8.00",
+      "total": "69.85"
+    },
+    "signals": [
+      {
+        "code": "arithmetic_mismatch",
+        "rule": "c2",
+        "equation": "sum of item amounts − pre-subtotal discounts = subtotal",
+        "expected": "16.26",
+        "printed": "61.85",
+        "gap": "45.59",
+        "details": "sum of item amounts − pre-subtotal discounts = subtotal. Expected HK$16.26, printed HK$61.85."
+      }
+    ]
+  },
+  {
+    "sample": "R0015",
+    "fields_different": [
+      "items"
+    ],
+    "expected": {
+      "items": [
+        "81.72",
+        "21.73"
+      ],
+      "subtotal": "103.45",
+      "service": "8.00",
+      "total": "111.45"
+    },
+    "ocr": {
+      "items": [
+        "21.73"
+      ],
+      "subtotal": "103.45",
+      "service": "8.00",
+      "total": "111.45"
+    },
+    "signals": [
+      {
+        "code": "arithmetic_mismatch",
+        "rule": "c2",
+        "equation": "sum of item amounts − pre-subtotal discounts = subtotal",
+        "expected": "21.73",
+        "printed": "103.45",
+        "gap": "81.72",
+        "details": "sum of item amounts − pre-subtotal discounts = subtotal. Expected HK$21.73, printed HK$103.45."
+      }
+    ]
+  },
+  {
+    "sample": "R0017",
+    "fields_different": [
+      "items"
+    ],
+    "expected": {
+      "items": [
+        "58.19",
+        "20.17"
+      ],
+      "subtotal": "78.36",
+      "service": "8.00",
+      "total": "86.36"
+    },
+    "ocr": {
+      "items": [
+        "20.17"
+      ],
+      "subtotal": "78.36",
+      "service": "8.00",
+      "total": "86.36"
+    },
+    "signals": [
+      {
+        "code": "arithmetic_mismatch",
+        "rule": "c2",
+        "equation": "sum of item amounts − pre-subtotal discounts = subtotal",
+        "expected": "20.17",
+        "printed": "78.36",
+        "gap": "58.19",
+        "details": "sum of item amounts − pre-subtotal discounts = subtotal. Expected HK$20.17, printed HK$78.36."
+      }
+    ]
+  },
+  {
+    "sample": "R0025",
+    "fields_different": [
+      "items"
+    ],
+    "expected": {
+      "items": [
+        "45.40",
+        "18.85"
+      ],
+      "subtotal": "64.25",
+      "service": "8.00",
+      "total": "72.25"
+    },
+    "ocr": {
+      "items": [
+        "18.85"
+      ],
+      "subtotal": "64.25",
+      "service": "8.00",
+      "total": "72.25"
+    },
+    "signals": [
+      {
+        "code": "arithmetic_mismatch",
+        "rule": "c2",
+        "equation": "sum of item amounts − pre-subtotal discounts = subtotal",
+        "expected": "18.85",
+        "printed": "64.25",
+        "gap": "45.40",
+        "details": "sum of item amounts − pre-subtotal discounts = subtotal. Expected HK$18.85, printed HK$64.25."
+      }
+    ]
+  },
+  {
+    "sample": "R0026",
+    "fields_different": [
+      "items"
+    ],
+    "expected": {
+      "items": [
+        "60.25",
+        "12.21"
+      ],
+      "subtotal": "72.46",
+      "service": "8.00",
+      "total": "80.46"
+    },
+    "ocr": {
+      "items": [
+        "12.21"
+      ],
+      "subtotal": "72.46",
+      "service": "8.00",
+      "total": "80.46"
+    },
+    "signals": [
+      {
+        "code": "arithmetic_mismatch",
+        "rule": "c2",
+        "equation": "sum of item amounts − pre-subtotal discounts = subtotal",
+        "expected": "12.21",
+        "printed": "72.46",
+        "gap": "60.25",
+        "details": "sum of item amounts − pre-subtotal discounts = subtotal. Expected HK$12.21, printed HK$72.46."
+      }
+    ]
+  },
+  {
+    "sample": "R0027",
+    "fields_different": [
+      "items"
+    ],
+    "expected": {
+      "items": [
+        "62.11",
+        "22.21"
+      ],
+      "subtotal": "84.32",
+      "service": "8.00",
+      "total": "92.32"
+    },
+    "ocr": {
+      "items": [
+        "22.21"
+      ],
+      "subtotal": "84.32",
+      "service": "8.00",
+      "total": "92.32"
+    },
+    "signals": [
+      {
+        "code": "arithmetic_mismatch",
+        "rule": "c2",
+        "equation": "sum of item amounts − pre-subtotal discounts = subtotal",
+        "expected": "22.21",
+        "printed": "84.32",
+        "gap": "62.11",
+        "details": "sum of item amounts − pre-subtotal discounts = subtotal. Expected HK$22.21, printed HK$84.32."
+      }
+    ]
+  },
+  {
+    "sample": "R0028",
+    "fields_different": [
+      "items"
+    ],
+    "expected": {
+      "items": [
+        "94.67",
+        "11.43"
+      ],
+      "subtotal": "106.10",
+      "service": "8.00",
+      "total": "114.10"
+    },
+    "ocr": {
+      "items": [
+        "11.43"
+      ],
+      "subtotal": "106.10",
+      "service": "8.00",
+      "total": "114.10"
+    },
+    "signals": [
+      {
+        "code": "arithmetic_mismatch",
+        "rule": "c2",
+        "equation": "sum of item amounts − pre-subtotal discounts = subtotal",
+        "expected": "11.43",
+        "printed": "106.10",
+        "gap": "94.67",
+        "details": "sum of item amounts − pre-subtotal discounts = subtotal. Expected HK$11.43, printed HK$106.10."
+      }
+    ]
+  },
+  {
+    "sample": "R0033",
+    "fields_different": [
+      "items"
+    ],
+    "expected": {
+      "items": [
+        "99.59",
+        "13.38"
+      ],
+      "subtotal": "112.97",
+      "service": "8.00",
+      "total": "120.97"
+    },
+    "ocr": {
+      "items": [
+        "13.38"
+      ],
+      "subtotal": "112.97",
+      "service": "8.00",
+      "total": "120.97"
+    },
+    "signals": [
+      {
+        "code": "arithmetic_mismatch",
+        "rule": "c2",
+        "equation": "sum of item amounts − pre-subtotal discounts = subtotal",
+        "expected": "13.38",
+        "printed": "112.97",
+        "gap": "99.59",
+        "details": "sum of item amounts − pre-subtotal discounts = subtotal. Expected HK$13.38, printed HK$112.97."
+      }
+    ]
+  },
+  {
+    "sample": "R0070",
+    "fields_different": [
+      "items"
+    ],
+    "expected": {
+      "items": [
+        "91.75",
+        "11.82"
+      ],
+      "subtotal": "103.57",
+      "service": "8.00",
+      "total": "111.57"
+    },
+    "ocr": {
+      "items": [
+        "11.82"
+      ],
+      "subtotal": "103.57",
+      "service": "8.00",
+      "total": "111.57"
+    },
+    "signals": [
+      {
+        "code": "arithmetic_mismatch",
+        "rule": "c2",
+        "equation": "sum of item amounts − pre-subtotal discounts = subtotal",
+        "expected": "11.82",
+        "printed": "103.57",
+        "gap": "91.75",
+        "details": "sum of item amounts − pre-subtotal discounts = subtotal. Expected HK$11.82, printed HK$103.57."
+      }
+    ]
+  },
+  {
+    "sample": "R0072",
+    "fields_different": [
+      "items"
+    ],
+    "expected": {
+      "items": [
+        "37.40",
+        "20.07"
+      ],
+      "subtotal": "57.47",
+      "service": "8.00",
+      "total": "65.47"
+    },
+    "ocr": {
+      "items": [
+        "20.07"
+      ],
+      "subtotal": "57.47",
+      "service": "8.00",
+      "total": "65.47"
+    },
+    "signals": [
+      {
+        "code": "arithmetic_mismatch",
+        "rule": "c2",
+        "equation": "sum of item amounts − pre-subtotal discounts = subtotal",
+        "expected": "20.07",
+        "printed": "57.47",
+        "gap": "37.40",
+        "details": "sum of item amounts − pre-subtotal discounts = subtotal. Expected HK$20.07, printed HK$57.47."
+      }
+    ]
+  },
+  {
+    "sample": "R0078",
+    "fields_different": [
+      "items"
+    ],
+    "expected": {
+      "items": [
+        "59.94",
+        "12.90"
+      ],
+      "subtotal": "72.84",
+      "service": "8.00",
+      "total": "80.84"
+    },
+    "ocr": {
+      "items": [
+        "12.90"
+      ],
+      "subtotal": "72.84",
+      "service": "8.00",
+      "total": "80.84"
+    },
+    "signals": [
+      {
+        "code": "arithmetic_mismatch",
+        "rule": "c2",
+        "equation": "sum of item amounts − pre-subtotal discounts = subtotal",
+        "expected": "12.90",
+        "printed": "72.84",
+        "gap": "59.94",
+        "details": "sum of item amounts − pre-subtotal discounts = subtotal. Expected HK$12.90, printed HK$72.84."
+      }
+    ]
+  },
+  {
+    "sample": "R0082",
+    "fields_different": [
+      "items"
+    ],
+    "expected": {
+      "items": [
+        "55.21",
+        "18.96"
+      ],
+      "subtotal": "74.17",
+      "service": "8.00",
+      "total": "82.17"
+    },
+    "ocr": {
+      "items": [
+        "18.96"
+      ],
+      "subtotal": "74.17",
+      "service": "8.00",
+      "total": "82.17"
+    },
+    "signals": [
+      {
+        "code": "arithmetic_mismatch",
+        "rule": "c2",
+        "equation": "sum of item amounts − pre-subtotal discounts = subtotal",
+        "expected": "18.96",
+        "printed": "74.17",
+        "gap": "55.21",
+        "details": "sum of item amounts − pre-subtotal discounts = subtotal. Expected HK$18.96, printed HK$74.17."
+      }
+    ]
+  },
+  {
+    "sample": "R0086",
+    "fields_different": [
+      "items"
+    ],
+    "expected": {
+      "items": [
+        "94.92",
+        "17.55"
+      ],
+      "subtotal": "112.47",
+      "service": "8.00",
+      "total": "120.47"
+    },
+    "ocr": {
+      "items": [
+        "17.55"
+      ],
+      "subtotal": "112.47",
+      "service": "8.00",
+      "total": "120.47"
+    },
+    "signals": [
+      {
+        "code": "arithmetic_mismatch",
+        "rule": "c2",
+        "equation": "sum of item amounts − pre-subtotal discounts = subtotal",
+        "expected": "17.55",
+        "printed": "112.47",
+        "gap": "94.92",
+        "details": "sum of item amounts − pre-subtotal discounts = subtotal. Expected HK$17.55, printed HK$112.47."
+      }
+    ]
+  },
+  {
+    "sample": "R0108",
+    "fields_different": [
+      "items"
+    ],
+    "expected": {
+      "items": [
+        "99.02",
+        "19.76"
+      ],
+      "subtotal": "118.78",
+      "service": "8.00",
+      "total": "126.78"
+    },
+    "ocr": {
+      "items": [
+        "19.76"
+      ],
+      "subtotal": "118.78",
+      "service": "8.00",
+      "total": "126.78"
+    },
+    "signals": [
+      {
+        "code": "arithmetic_mismatch",
+        "rule": "c2",
+        "equation": "sum of item amounts − pre-subtotal discounts = subtotal",
+        "expected": "19.76",
+        "printed": "118.78",
+        "gap": "99.02",
+        "details": "sum of item amounts − pre-subtotal discounts = subtotal. Expected HK$19.76, printed HK$118.78."
+      }
+    ]
+  },
+  {
+    "sample": "R0114",
+    "fields_different": [
+      "items"
+    ],
+    "expected": {
+      "items": [
+        "29.49",
+        "17.94"
+      ],
+      "subtotal": "47.43",
+      "service": "8.00",
+      "total": "55.43"
+    },
+    "ocr": {
+      "items": [
+        "17.94"
+      ],
+      "subtotal": "47.43",
+      "service": "8.00",
+      "total": "55.43"
+    },
+    "signals": [
+      {
+        "code": "arithmetic_mismatch",
+        "rule": "c2",
+        "equation": "sum of item amounts − pre-subtotal discounts = subtotal",
+        "expected": "17.94",
+        "printed": "47.43",
+        "gap": "29.49",
+        "details": "sum of item amounts − pre-subtotal discounts = subtotal. Expected HK$17.94, printed HK$47.43."
+      }
+    ]
+  },
+  {
+    "sample": "R0115",
+    "fields_different": [
+      "items"
+    ],
+    "expected": {
+      "items": [
+        "101.95",
+        "20.00"
+      ],
+      "subtotal": "121.95",
+      "service": "8.00",
+      "total": "129.95"
+    },
+    "ocr": {
+      "items": [
+        "20.00"
+      ],
+      "subtotal": "121.95",
+      "service": "8.00",
+      "total": "129.95"
+    },
+    "signals": [
+      {
+        "code": "arithmetic_mismatch",
+        "rule": "c2",
+        "equation": "sum of item amounts − pre-subtotal discounts = subtotal",
+        "expected": "20.00",
+        "printed": "121.95",
+        "gap": "101.95",
+        "details": "sum of item amounts − pre-subtotal discounts = subtotal. Expected HK$20.00, printed HK$121.95."
+      }
+    ]
+  },
+  {
+    "sample": "R0119",
+    "fields_different": [
+      "items"
+    ],
+    "expected": {
+      "items": [
+        "78.10",
+        "16.88"
+      ],
+      "subtotal": "94.98",
+      "service": "8.00",
+      "total": "102.98"
+    },
+    "ocr": {
+      "items": [
+        "16.88"
+      ],
+      "subtotal": "94.98",
+      "service": "8.00",
+      "total": "102.98"
+    },
+    "signals": [
+      {
+        "code": "arithmetic_mismatch",
+        "rule": "c2",
+        "equation": "sum of item amounts − pre-subtotal discounts = subtotal",
+        "expected": "16.88",
+        "printed": "94.98",
+        "gap": "78.10",
+        "details": "sum of item amounts − pre-subtotal discounts = subtotal. Expected HK$16.88, printed HK$94.98."
+      }
+    ]
+  }
+]

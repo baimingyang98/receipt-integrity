@@ -1,0 +1,31 @@
+FTEC5660 course batch experiment — protocol fixed before the first benchmark run
+
+Question: How much do deterministic arithmetic, deduplication and policy tools add
+to claim-to-receipt matching under the same inputs? How much changes when receipt
+fields come from a local image reader?
+
+240 seeded claim lines (seed 5660), plus eight supplementary coordinated edits:
+120 clean (including 12 valid same-merchant/date/amount matches with distinct IDs),
+40 single-amount inconsistencies (four strata of 10: item, total, subtotal, service),
+20 historical repeats, 20 current-batch repeat lines (10 pairs), 20 policy violations,
+10 claim amount/date mismatches, 10 missing attachments. The 10 missing attachments
+measure evidence routing. The eight coordinated edits are reported separately, since
+changing several related values can leave arithmetic consistent. Sample receipt images
+are synthetic and generated from the source fields, then read by Tesseract 5, English.
+
+Matched comparison on each input representation:
+- Baseline: receipt matching, amount and date comparison, unusable evidence routing.
+- Full: identical matching and usable-evidence contract, plus arithmetic, same/prior
+  batch duplicates, and category policy. System dispositions are routing decisions.
+
+Report single-edit escalation rate, rule-specific single-edit detection, false alarm
+rate on 120 clean rows (any escalation counts), share of all 240 lines routed to
+exception review, each exception type, and the supplementary coordinated edits.
+A missing photo can route to review, without detecting an edit. Machine elapsed time
+is reported separately. The Planning Form's time goal needs a timed human study.
+Missing date or total is routed to review. OCR quality is tested primarily on the
+supported synthetic layout. As a stress test, use 24 paired images (12 clean, 12 edited)
+and downsample a second copy to 40% with mild blur and low contrast. Stress-test
+figures are a sensitivity check, kept separate from the main benchmark.
+
+Protocol changes, if any, belong in the results, with reasons and limitations.

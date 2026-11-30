@@ -1,0 +1,637 @@
+{
+  "transcript_baseline": {
+    "flag_rate": {
+      "clean": {
+        "count": 0,
+        "n": 120,
+        "pct": 0.0,
+        "wilson95_pct": [
+          0,
+          3.1
+        ]
+      },
+      "single_edit": {
+        "count": 0,
+        "n": 40,
+        "pct": 0.0,
+        "wilson95_pct": [
+          0,
+          8.8
+        ]
+      },
+      "batch_duplicate": {
+        "count": 0,
+        "n": 20,
+        "pct": 0.0,
+        "wilson95_pct": [
+          0,
+          16.1
+        ]
+      },
+      "policy_limit": {
+        "count": 0,
+        "n": 20,
+        "pct": 0.0,
+        "wilson95_pct": [
+          0,
+          16.1
+        ]
+      },
+      "claim_mismatch": {
+        "count": 10,
+        "n": 10,
+        "pct": 100.0,
+        "wilson95_pct": [
+          72.2,
+          100.0
+        ]
+      },
+      "historical_duplicate": {
+        "count": 0,
+        "n": 20,
+        "pct": 0.0,
+        "wilson95_pct": [
+          0,
+          16.1
+        ]
+      },
+      "coordinated_edit": {
+        "count": 0,
+        "n": 8,
+        "pct": 0.0,
+        "wilson95_pct": [
+          0,
+          32.4
+        ]
+      },
+      "missing_receipt": {
+        "count": 10,
+        "n": 10,
+        "pct": 100.0,
+        "wilson95_pct": [
+          72.2,
+          100.0
+        ]
+      }
+    },
+    "arithmetic_specific_single_edit": {
+      "count": 0,
+      "n": 40,
+      "pct": 0.0,
+      "wilson95_pct": [
+        0,
+        8.8
+      ]
+    },
+    "arithmetic_by_edited_field": {
+      "item": {
+        "count": 0,
+        "n": 10,
+        "pct": 0.0,
+        "wilson95_pct": [
+          0,
+          27.8
+        ]
+      },
+      "total": {
+        "count": 0,
+        "n": 10,
+        "pct": 0.0,
+        "wilson95_pct": [
+          0,
+          27.8
+        ]
+      },
+      "subtotal": {
+        "count": 0,
+        "n": 10,
+        "pct": 0.0,
+        "wilson95_pct": [
+          0,
+          27.8
+        ]
+      },
+      "service": {
+        "count": 0,
+        "n": 10,
+        "pct": 0.0,
+        "wilson95_pct": [
+          0,
+          27.8
+        ]
+      }
+    },
+    "match_claims_routed_to_review": {
+      "count": 20,
+      "n": 240,
+      "pct": 8.3,
+      "wilson95_pct": [
+        5.5,
+        12.5
+      ]
+    },
+    "clean_issue_reasons": {},
+    "unlinked_receipts": 0,
+    "rules_seconds": 0.002
+  },
+  "transcript_full": {
+    "flag_rate": {
+      "clean": {
+        "count": 0,
+        "n": 120,
+        "pct": 0.0,
+        "wilson95_pct": [
+          0,
+          3.1
+        ]
+      },
+      "single_edit": {
+        "count": 40,
+        "n": 40,
+        "pct": 100.0,
+        "wilson95_pct": [
+          91.2,
+          100
+        ]
+      },
+      "batch_duplicate": {
+        "count": 20,
+        "n": 20,
+        "pct": 100.0,
+        "wilson95_pct": [
+          83.9,
+          100
+        ]
+      },
+      "policy_limit": {
+        "count": 20,
+        "n": 20,
+        "pct": 100.0,
+        "wilson95_pct": [
+          83.9,
+          100
+        ]
+      },
+      "claim_mismatch": {
+        "count": 10,
+        "n": 10,
+        "pct": 100.0,
+        "wilson95_pct": [
+          72.2,
+          100.0
+        ]
+      },
+      "historical_duplicate": {
+        "count": 20,
+        "n": 20,
+        "pct": 100.0,
+        "wilson95_pct": [
+          83.9,
+          100
+        ]
+      },
+      "coordinated_edit": {
+        "count": 0,
+        "n": 8,
+        "pct": 0.0,
+        "wilson95_pct": [
+          0,
+          32.4
+        ]
+      },
+      "missing_receipt": {
+        "count": 10,
+        "n": 10,
+        "pct": 100.0,
+        "wilson95_pct": [
+          72.2,
+          100.0
+        ]
+      }
+    },
+    "arithmetic_specific_single_edit": {
+      "count": 40,
+      "n": 40,
+      "pct": 100.0,
+      "wilson95_pct": [
+        91.2,
+        100
+      ]
+    },
+    "arithmetic_by_edited_field": {
+      "item": {
+        "count": 10,
+        "n": 10,
+        "pct": 100.0,
+        "wilson95_pct": [
+          72.2,
+          100.0
+        ]
+      },
+      "total": {
+        "count": 10,
+        "n": 10,
+        "pct": 100.0,
+        "wilson95_pct": [
+          72.2,
+          100.0
+        ]
+      },
+      "subtotal": {
+        "count": 10,
+        "n": 10,
+        "pct": 100.0,
+        "wilson95_pct": [
+          72.2,
+          100.0
+        ]
+      },
+      "service": {
+        "count": 10,
+        "n": 10,
+        "pct": 100.0,
+        "wilson95_pct": [
+          72.2,
+          100.0
+        ]
+      }
+    },
+    "match_claims_routed_to_review": {
+      "count": 120,
+      "n": 240,
+      "pct": 50.0,
+      "wilson95_pct": [
+        43.7,
+        56.3
+      ]
+    },
+    "clean_issue_reasons": {},
+    "unlinked_receipts": 0,
+    "rules_seconds": 0.005
+  },
+  "ocr_baseline": {
+    "flag_rate": {
+      "clean": {
+        "count": 0,
+        "n": 120,
+        "pct": 0.0,
+        "wilson95_pct": [
+          0,
+          3.1
+        ]
+      },
+      "single_edit": {
+        "count": 0,
+        "n": 40,
+        "pct": 0.0,
+        "wilson95_pct": [
+          0,
+          8.8
+        ]
+      },
+      "batch_duplicate": {
+        "count": 0,
+        "n": 20,
+        "pct": 0.0,
+        "wilson95_pct": [
+          0,
+          16.1
+        ]
+      },
+      "policy_limit": {
+        "count": 0,
+        "n": 20,
+        "pct": 0.0,
+        "wilson95_pct": [
+          0,
+          16.1
+        ]
+      },
+      "claim_mismatch": {
+        "count": 10,
+        "n": 10,
+        "pct": 100.0,
+        "wilson95_pct": [
+          72.2,
+          100.0
+        ]
+      },
+      "historical_duplicate": {
+        "count": 0,
+        "n": 20,
+        "pct": 0.0,
+        "wilson95_pct": [
+          0,
+          16.1
+        ]
+      },
+      "coordinated_edit": {
+        "count": 0,
+        "n": 8,
+        "pct": 0.0,
+        "wilson95_pct": [
+          0,
+          32.4
+        ]
+      },
+      "missing_receipt": {
+        "count": 10,
+        "n": 10,
+        "pct": 100.0,
+        "wilson95_pct": [
+          72.2,
+          100.0
+        ]
+      }
+    },
+    "arithmetic_specific_single_edit": {
+      "count": 0,
+      "n": 40,
+      "pct": 0.0,
+      "wilson95_pct": [
+        0,
+        8.8
+      ]
+    },
+    "arithmetic_by_edited_field": {
+      "item": {
+        "count": 0,
+        "n": 10,
+        "pct": 0.0,
+        "wilson95_pct": [
+          0,
+          27.8
+        ]
+      },
+      "total": {
+        "count": 0,
+        "n": 10,
+        "pct": 0.0,
+        "wilson95_pct": [
+          0,
+          27.8
+        ]
+      },
+      "subtotal": {
+        "count": 0,
+        "n": 10,
+        "pct": 0.0,
+        "wilson95_pct": [
+          0,
+          27.8
+        ]
+      },
+      "service": {
+        "count": 0,
+        "n": 10,
+        "pct": 0.0,
+        "wilson95_pct": [
+          0,
+          27.8
+        ]
+      }
+    },
+    "match_claims_routed_to_review": {
+      "count": 20,
+      "n": 240,
+      "pct": 8.3,
+      "wilson95_pct": [
+        5.5,
+        12.5
+      ]
+    },
+    "clean_issue_reasons": {},
+    "unlinked_receipts": 0,
+    "rules_seconds": 0.002
+  },
+  "ocr_full": {
+    "flag_rate": {
+      "clean": {
+        "count": 17,
+        "n": 120,
+        "pct": 14.2,
+        "wilson95_pct": [
+          9.0,
+          21.5
+        ]
+      },
+      "single_edit": {
+        "count": 40,
+        "n": 40,
+        "pct": 100.0,
+        "wilson95_pct": [
+          91.2,
+          100
+        ]
+      },
+      "batch_duplicate": {
+        "count": 20,
+        "n": 20,
+        "pct": 100.0,
+        "wilson95_pct": [
+          83.9,
+          100
+        ]
+      },
+      "policy_limit": {
+        "count": 20,
+        "n": 20,
+        "pct": 100.0,
+        "wilson95_pct": [
+          83.9,
+          100
+        ]
+      },
+      "claim_mismatch": {
+        "count": 10,
+        "n": 10,
+        "pct": 100.0,
+        "wilson95_pct": [
+          72.2,
+          100.0
+        ]
+      },
+      "historical_duplicate": {
+        "count": 20,
+        "n": 20,
+        "pct": 100.0,
+        "wilson95_pct": [
+          83.9,
+          100
+        ]
+      },
+      "coordinated_edit": {
+        "count": 1,
+        "n": 8,
+        "pct": 12.5,
+        "wilson95_pct": [
+          2.2,
+          47.1
+        ]
+      },
+      "missing_receipt": {
+        "count": 10,
+        "n": 10,
+        "pct": 100.0,
+        "wilson95_pct": [
+          72.2,
+          100.0
+        ]
+      }
+    },
+    "arithmetic_specific_single_edit": {
+      "count": 40,
+      "n": 40,
+      "pct": 100.0,
+      "wilson95_pct": [
+        91.2,
+        100
+      ]
+    },
+    "arithmetic_by_edited_field": {
+      "item": {
+        "count": 10,
+        "n": 10,
+        "pct": 100.0,
+        "wilson95_pct": [
+          72.2,
+          100.0
+        ]
+      },
+      "total": {
+        "count": 10,
+        "n": 10,
+        "pct": 100.0,
+        "wilson95_pct": [
+          72.2,
+          100.0
+        ]
+      },
+      "subtotal": {
+        "count": 10,
+        "n": 10,
+        "pct": 100.0,
+        "wilson95_pct": [
+          72.2,
+          100.0
+        ]
+      },
+      "service": {
+        "count": 10,
+        "n": 10,
+        "pct": 100.0,
+        "wilson95_pct": [
+          72.2,
+          100.0
+        ]
+      }
+    },
+    "match_claims_routed_to_review": {
+      "count": 137,
+      "n": 240,
+      "pct": 57.1,
+      "wilson95_pct": [
+        50.8,
+        63.2
+      ]
+    },
+    "clean_issue_reasons": {
+      "arithmetic_mismatch": 17
+    },
+    "unlinked_receipts": 0,
+    "rules_seconds": 0.005
+  },
+  "ocr_input": {
+    "elapsed_seconds": 15.878,
+    "workers": 4,
+    "pillow": "13.0.0",
+    "exact_core_field_sets": {
+      "count": 205,
+      "n": 238,
+      "pct": 86.1,
+      "wilson95_pct": [
+        81.2,
+        90.0
+      ]
+    },
+    "used_fallback_psm": 0,
+    "stress": {
+      "original": {
+        "exact_core_field_sets": {
+          "count": 23,
+          "n": 24,
+          "pct": 95.8,
+          "wilson95_pct": [
+            79.8,
+            99.3
+          ]
+        },
+        "clean_routed_for_review": {
+          "count": 0,
+          "n": 12,
+          "pct": 0.0,
+          "wilson95_pct": [
+            0.0,
+            24.2
+          ]
+        },
+        "edited_routed_for_review": {
+          "count": 12,
+          "n": 12,
+          "pct": 100.0,
+          "wilson95_pct": [
+            75.8,
+            100
+          ]
+        },
+        "edited_arithmetic_detection": {
+          "count": 12,
+          "n": 12,
+          "pct": 100.0,
+          "wilson95_pct": [
+            75.8,
+            100
+          ]
+        }
+      },
+      "degraded": {
+        "exact_core_field_sets": {
+          "count": 20,
+          "n": 24,
+          "pct": 83.3,
+          "wilson95_pct": [
+            64.1,
+            93.3
+          ]
+        },
+        "clean_routed_for_review": {
+          "count": 0,
+          "n": 12,
+          "pct": 0.0,
+          "wilson95_pct": [
+            0.0,
+            24.2
+          ]
+        },
+        "edited_routed_for_review": {
+          "count": 12,
+          "n": 12,
+          "pct": 100.0,
+          "wilson95_pct": [
+            75.8,
+            100
+          ]
+        },
+        "edited_arithmetic_detection": {
+          "count": 12,
+          "n": 12,
+          "pct": 100.0,
+          "wilson95_pct": [
+            75.8,
+            100
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+[
+  {
+    "ref": "R-03",
+    "merchant": "TEST TAXI",
+    "date": "2026-10-27",
+    "number": "TX-552",
+    "reading": {
+      "items": [
+        "52.00",
+        "40.00"
+      ],
+      "subtotal": "92.00",
+      "service": "0.00",
+      "total": "92.00"
+    }
+  }
+]

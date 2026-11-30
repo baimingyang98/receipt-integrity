@@ -1,0 +1,19 @@
+FTEC5660 post-hoc analysis and fresh-seed check
+
+First benchmark (seed 5660) completed with the original image parser. It flagged
+17 clean records. Error review before any new run found all 17 had a missing item
+amount, due to OCR reading the first row label "ITEM 01" as "ITEM @1". The numeric
+amount tokens on those lines did not require changes.
+
+Follow-up hypothesis: interpreting the known row-label variant @1 as 01 will
+lower the number of clean escalations while keeping detection of single edits.
+The transformation is confined to the item label. It does not repair, recompute,
+or change any extracted amount. A visible gap in the recovered item ordinals
+will yield an explicit coverage signal and withhold the item-to-subtotal equation.
+
+Neither configuration has run on seed 20261129. Evaluate legacy and repaired
+side by side on batches from this new seed, using the same strata, OCR engine,
+font, dates and rules as originally specified. The first-batch figures stay as
+observed. The fresh seed tests this targeted fix with different amounts within
+the same generator and layout. The seven pre-existing Hong Kong receipts are an
+external layout probe with no seeded errors and no workflow-level rate estimate.
