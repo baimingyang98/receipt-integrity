@@ -7,7 +7,7 @@ import unittest
 from unittest.mock import patch
 
 from deepseek_vision import read_vision_images
-from hk_accuracy_lab import CORE, Prediction, agreement, make_demo, paired, read_manifest, save_views, summarize
+from hk_accuracy_lab import CORE, Prediction, agreement, compare_evidence, make_demo, paired, read_manifest, save_views, summarize
 
 
 class AccuracyLabTest(unittest.TestCase):
@@ -49,6 +49,17 @@ class AccuracyLabTest(unittest.TestCase):
                                "date":"LAST TOP-UP DATE 2026-11-12"})
         result = agreement(metadata, metadata, metadata, require_ocr=True)
         self.assertTrue(all(v is None for v in result.values.values()))
+
+    def test_numeric_agreement_does_not_hide_unrecognized_label(self):
+        full = Prediction({"total": "15.00"}, {"total": "HK$15.00"})
+        zones = Prediction({"total": "15.00"}, {"total": "AMOUNT PAID HK$15.00"})
+        ocr = Prediction({})
+        status = compare_evidence(ocr, full, zones)["total"]
+        self.assertEqual(status["value_agreement"], "same_value")
+        self.assertEqual(status["full_evidence"], "label_not_recognized")
+        self.assertEqual(status["zone_evidence"], "supported")
+        self.assertIsNone(agreement(ocr, full, zones, require_ocr=False).values["total"])
+        self.assertEqual(agreement(ocr, full, zones, require_ocr=False, require_evidence=False).values["total"], "15.00")
 
     def test_agreement_uses_specific_anchors_and_can_require_ocr(self):
         labeled = Prediction({"total":"15.00","receipt_number":"0007","date":"2026-11-12"},

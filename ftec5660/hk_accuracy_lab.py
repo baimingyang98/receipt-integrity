@@ -220,6 +220,40 @@ def make_archival_totals(root, source):
     return root
 
 
+def make_labeled_archival(root, source, manifest):
+    """Use the repository photos with the separately supplied private labels."""
+    root, source = Path(root), Path(source)
+    (root / "images").mkdir(parents=True, exist_ok=True)
+    archived = json.loads((source / "ground_truth.json").read_text(encoding="utf-8"))["receipts"]
+    for filename in archived:
+        if PurePosixPath(filename).name != filename or not _private_name(filename):
+            raise ValueError("Unexpected archived input name.")
+        copyfile(source / filename, root / "images" / filename)
+    copyfile(manifest, root / "manifest.csv")
+    return root
+
+
+def annotate_archival(root, labeler):
+    """Let the user supply date and identifier labels without uploading a dataset."""
+    root = Path(root)
+    manifest = root / "manifest.csv"
+    with manifest.open(encoding="utf-8-sig", newline="") as stream:
+        rows = list(csv.DictReader(stream))
+    for row in rows:
+        missing = ("date", "receipt_number")
+        for key in missing:
+            status, value = labeler(root / "images" / row["photo"], key)
+            if status not in STATUSES or (status == "visible" and normal(key, value) is None):
+                raise ValueError(f"Invalid annotation for {key}.")
+            row[f"{key}_status"] = status
+            row[f"{key}_value"] = normal(key, value) if status == "visible" else ""
+    with manifest.open("w", encoding="utf-8-sig", newline="") as stream:
+        writer = csv.DictWriter(stream, fieldnames=COLUMNS, lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(rows)
+    return root
+
+
 def save_views(image_path, out_dir):
     """Two fixed overlapping zones cover the whole original, before consulting labels."""
     out_dir = Path(out_dir)
@@ -252,30 +286,55 @@ def cloud_prediction(paths, read_vision=read_vision_images):
         {key: normal(key, response.get(key)) for key in CORE}, evidence=response["evidence"],
         elapsed_seconds=perf_counter()-start, requested=True, usage=response["usage"],
         image_parts=response.get("image_parts", len(paths)), request_bytes=response.get("request_bytes", 0),
-        model=response.get("served_model", MODEL), fingerprint=response.get("system_fingerprint"),
+        model=response.get("served_model"), fingerprint=response.get("system_fingerprint"),
     )
 
 
-def verified_snippet(key, value, snippet):
-    if not isinstance(snippet, str):
-        return False
+def evidence_status(key, value, snippet):
+    """Return a diagnostic code without exposing the evidence snippet."""
+    if value is None:
+        return "no_model_value"
+    if not isinstance(snippet, str) or not snippet.strip():
+        return "missing_snippet"
     text = unicodedata.normalize("NFKC", snippet)
-    # Require an amount with a printed payment cue. A visibly signed discount is not a paid total.
-    if key == "total" and re.search(r"[-−]\s*(?:HK\$|\$)?\s*\d[\d,]*\.\d{2}|\(\s*(?:HK\$|\$)?\s*\d", text):
-        return False
-    return bool(POSITIVE_CUES[key].search(text) and not NEGATIVE_CUES[key].search(text)
-                and has_snippet(key, value, text))
+    signed = key == "total" and re.search(
+        r"[-−]\s*(?:HK\$|\$)?\s*\d[\d,]*\.\d{2}|\(\s*(?:HK\$|\$)?\s*\d", text
+    )
+    if signed or NEGATIVE_CUES[key].search(text):
+        return "excluded_context"
+    if not POSITIVE_CUES[key].search(text):
+        return "label_not_recognized"
+    if not has_snippet(key, value, text):
+        return "value_not_in_snippet"
+    return "supported"
 
 
-def agreement(primary, full, zones, *, require_ocr):
-    """Compare field candidates. Agreement is a screening rule and grants no payout."""
-    values = {}
+def compare_evidence(primary, full, zones):
+    """Record the value, evidence and OCR checks separately."""
+    checks = {}
     for key in CORE:
-        proposed = full.values.get(key)
-        agrees = proposed and proposed == zones.values.get(key)
-        evidence = agrees and verified_snippet(key, proposed, full.evidence.get(key))
-        evidence = evidence and verified_snippet(key, proposed, zones.evidence.get(key))
-        values[key] = proposed if evidence and (not require_ocr or primary.values.get(key) == proposed) else None
+        a, b = full.values.get(key), zones.values.get(key)
+        checks[key] = {
+            "value_agreement": "same_value" if a and a == b else "different_values" if a and b else "missing_value",
+            "full_evidence": evidence_status(key, a, full.evidence.get(key)),
+            "zone_evidence": evidence_status(key, b, zones.evidence.get(key)),
+            "ocr": "agrees" if a and a == primary.values.get(key) else
+                   "different_value" if primary.values.get(key) else "missing_value",
+        }
+    return checks
+
+
+def agreement(primary, full, zones, *, require_ocr, require_evidence=True, checks=None):
+    """Apply only the requested checks. Acceptance never authorizes payment."""
+    checks = compare_evidence(primary, full, zones) if checks is None else checks
+    values = {}
+    for key, status in checks.items():
+        matches = status["value_agreement"] == "same_value"
+        evidence_ok = status["full_evidence"] == status["zone_evidence"] == "supported"
+        ocr_ok = status["ocr"] == "agrees"
+        values[key] = full.values.get(key) if (
+            matches and (evidence_ok or not require_evidence) and (ocr_ok or not require_ocr)
+        ) else None
     return Prediction(values)
 
 
@@ -368,7 +427,10 @@ def run(root, rows, output_dir, *, tessdata_dir=None, hosted=False,
     if zone_ocr is not None:
         methods["ocr_zones"] = []
     if hosted:
-        methods.update(deepseek_full=[], deepseek_zones=[], vision_agreement=[], ocr_vision_agreement=[])
+        methods.update(deepseek_full=[], deepseek_zones=[], vision_values=[], vision_agreement=[],
+                       ocr_vision_agreement=[])
+    diagnostics = {key: {name: Counter() for name in ("value_agreement", "full_evidence",
+                                                      "zone_evidence", "ocr")} for key in CORE}
     errors = Counter()
     from tempfile import TemporaryDirectory
     for index, row in enumerate(rows, 1):
@@ -390,8 +452,19 @@ def run(root, rows, output_dir, *, tessdata_dir=None, hosted=False,
                 pred_zones = cloud_prediction(zones, read_vision)
             methods["deepseek_full"].append(pred_full)
             methods["deepseek_zones"].append(pred_zones)
-            methods["vision_agreement"].append(agreement(primary, pred_full, pred_zones, require_ocr=False))
-            methods["ocr_vision_agreement"].append(agreement(primary, pred_full, pred_zones, require_ocr=True))
+            checks = compare_evidence(primary, pred_full, pred_zones)
+            for key, status in checks.items():
+                for step, result in status.items():
+                    diagnostics[key][step][result] += 1
+            methods["vision_values"].append(agreement(
+                primary, pred_full, pred_zones, require_ocr=False, require_evidence=False, checks=checks
+            ))
+            methods["vision_agreement"].append(agreement(
+                primary, pred_full, pred_zones, require_ocr=False, checks=checks
+            ))
+            methods["ocr_vision_agreement"].append(agreement(
+                primary, pred_full, pred_zones, require_ocr=True, checks=checks
+            ))
             errors.update(p.error for p in (pred_full,pred_zones) if p.error)
         progress(f"Processed {index}/{len(rows)}")
     report = {
@@ -400,6 +473,7 @@ def run(root, rows, output_dir, *, tessdata_dir=None, hosted=False,
         "methods": {label: summarize(rows, value) for label,value in methods.items()},
         "paired_full_vs_zones": paired(rows, methods["deepseek_full"], methods["deepseek_zones"]) if hosted else None,
         "redacted_provider_errors": dict(errors),
+        "agreement_diagnostics": diagnostics if hosted else None,
     }
     (output_dir / "summary.json").write_text(json.dumps(report, indent=2)+"\n", encoding="utf-8")
     with (output_dir / "outcomes.csv").open("w", newline="", encoding="utf-8") as stream:
