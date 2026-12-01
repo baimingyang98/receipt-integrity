@@ -36,6 +36,8 @@ The hybrid run used 3,845 tokens and reported 71.88 seconds of machine processin
 
 Machine latency and API calls describe the pipeline. The time target concerns the clerk's work. In the course synthetic batch, 125/240 rows entered review. In a scenario where manual checking averages 40 seconds per row, reviewing those 125 rows at the same pace takes 5,000 seconds before setup or other work. Half of the 9,600-second baseline would be 4,800 seconds. With zero time spent on routine rows, the exception review would have to average at most 38.4 seconds. These are scenario calculations using the Planning Form assumption and the seeded batch composition.
 
+The [paired pilot kit](timing_pilot/) generates two matched synthetic batches with 18 claims each, a machine-assisted review page and a scorer for recorded decisions and timing.
+
 For the timed comparison:
 
 1. Create two comparable batches of distinct receipts with similar ranges of copy errors, single-field edits, duplicates, policy exceptions and clean claims. Remove rows already encountered by reviewers. Fix the labels and batch assignments before timing.
