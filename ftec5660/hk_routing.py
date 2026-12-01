@@ -59,6 +59,7 @@ class Intake:
     model_error: str | None = None
     model_proposals: tuple = ()
     elapsed_seconds: float = 0.0
+    provider_metadata: dict = field(default_factory=dict)
 
     @property
     def missing(self):
@@ -76,10 +77,10 @@ def from_document(document, source="ocr", snippets=None):
                   snippets or {})
 
 
-def route(path, intake, provider):
-    """Only read missing fields. Provider-supplied proposals always require review."""
+def route(path, intake, provider, *, fields=CORE, require_snippet=True):
+    """Only read missing target fields. Provider proposals always require review."""
     started = perf_counter()
-    missing = intake.missing
+    missing = tuple(name for name in intake.missing if name in fields)
     if not missing:
         return intake
     result = Intake(dict(intake.fields), dict(intake.source), dict(intake.snippets), missing)
@@ -92,16 +93,19 @@ def route(path, intake, provider):
         result.elapsed_seconds = perf_counter() - started
         return result
 
+    result.provider_metadata = {key: reading[key] for key in (
+        "usage", "served_model", "system_fingerprint", "image_parts", "request_bytes"
+    ) if key in reading}
     snippets = reading.get("evidence")
     snippets = snippets if isinstance(snippets, dict) else {}
     additions = []
     for name in missing:
         value = normal(name, reading.get(name))
         snippet = snippets.get(name)
-        if value and has_snippet(name, value, snippet):
+        if value and (not require_snippet or has_snippet(name, value, snippet)):
             result.fields[name] = value
             result.source[name] = "model_proposed"
-            result.snippets[name] = snippet
+            result.snippets[name] = snippet if isinstance(snippet, str) else None
             additions.append(name)
     result.model_proposals = tuple(additions)
     result.elapsed_seconds = perf_counter() - started

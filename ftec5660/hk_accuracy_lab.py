@@ -15,8 +15,9 @@ from zipfile import ZipFile
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 
 from deepseek_vision import MODEL, VisionError, read_vision_images
-from hk_intake import ocr_variants
+from hk_intake import intake_from_zone_read, ocr_variants, route_paid_total, save_bounded_view
 from hk_routing import CORE, has_snippet, normal
+from hk_zone_ocr import scan_zone_ocr
 
 
 STATUSES = ("visible", "cropped", "not_printed", "unreadable", "unscored")
@@ -61,6 +62,8 @@ class Prediction:
     request_bytes: int = 0
     model: str | None = None
     fingerprint: str | None = None
+    request_seconds: float | None = None
+    provisional: bool = False
 
     @property
     def complete(self):
@@ -267,8 +270,7 @@ def save_views(image_path, out_dir):
             ("lower.jpg", image.crop((0, round(height * 0.40), width, height))),
         )
         for name, view in views:
-            view.thumbnail((2400, 2400), Image.Resampling.LANCZOS)
-            view.save(out_dir / name, "JPEG", quality=94)
+            save_bounded_view(view, out_dir / name)
     return ((out_dir / "full.jpg",), (out_dir / "upper.jpg", out_dir / "lower.jpg"))
 
 
@@ -374,7 +376,8 @@ def summarize(rows, predictions):
         for key, state in row.status.items()
     ) for row, pred in zip(rows, predictions))
     evaluated = correct + known_bad
-    times = [pred.elapsed_seconds for pred in predictions if pred.requested]
+    times = [pred.request_seconds if pred.request_seconds is not None else pred.elapsed_seconds
+             for pred in predictions if pred.requested]
     usage = Counter()
     for pred in predictions:
         usage.update(pred.usage)
@@ -386,9 +389,12 @@ def summarize(rows, predictions):
         "indeterminate_populated_complete": populated - evaluated,
         "wrong_complete": known_bad,
         "wrong_among_populated_complete": known_bad / evaluated if evaluated else None,
-        "model_requests": len(times), "request_errors": sum(bool(p.error) for p in predictions),
+        "model_proposal_receipts": sum(p.provisional for p in predictions),
+        "model_requests": len(times), "request_errors": sum(bool(p.requested and p.error) for p in predictions),
+        "pre_request_errors": sum(bool(not p.requested and p.error) for p in predictions),
         "median_request_seconds": round(median(times), 2) if times else None,
         "median_local_seconds": round(median(p.elapsed_seconds for p in predictions), 2) if predictions and not times else None,
+        "machine_elapsed_seconds": round(sum(p.elapsed_seconds for p in predictions), 2),
         "requested_view_count": sum(p.image_parts for p in predictions),
         "request_bytes_observed": sum(p.request_bytes for p in predictions),
         "requests_with_usage": sum(bool(p.usage) for p in predictions),
@@ -416,35 +422,71 @@ def paired(rows, a, b):
     return results
 
 
-def run(root, rows, output_dir, *, tessdata_dir=None, hosted=False,
+def run(root, rows, output_dir, *, tessdata_dir=None, hosted=False, hybrid=False,
         max_requests=24, zone_ocr=None, progress=print, read_vision=read_vision_images):
     root, output_dir = Path(root), Path(output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
-    if hosted and 2 * len(rows) > max_requests:
-        raise ValueError(f"Two hosted calls per photo could use {2*len(rows)} requests. "
-                         f"Raise max_requests above {max_requests} or choose fewer photos.")
+    comparison_requests = 2 * len(rows) if hosted else 0
+    if comparison_requests > max_requests:
+        raise ValueError(f"The full and cropped comparison needs {comparison_requests} requests.")
+    if hybrid and zone_ocr is None:
+        zone_ocr = scan_zone_ocr
     methods = {"ocr": []}
     if zone_ocr is not None:
         methods["ocr_zones"] = []
     if hosted:
         methods.update(deepseek_full=[], deepseek_zones=[], vision_values=[], vision_agreement=[],
                        ocr_vision_agreement=[])
+    if hybrid:
+        methods["hybrid_paid_total"] = []
+
     diagnostics = {key: {name: Counter() for name in ("value_agreement", "full_evidence",
                                                       "zone_evidence", "ocr")} for key in CORE}
     errors = Counter()
+    zone_reads = []
     from tempfile import TemporaryDirectory
-    for index, row in enumerate(rows, 1):
-        image = root / "images" / row.photo
+    images = [root / "images" / row.photo for row in rows]
+    for index, image in enumerate(images, 1):
         start = perf_counter()
         _, adaptive, _ = ocr_variants(image, tessdata_dir)
-        primary = Prediction(adaptive.fields, elapsed_seconds=perf_counter()-start)
-        methods["ocr"].append(primary)
+        methods["ocr"].append(Prediction(adaptive.fields, elapsed_seconds=perf_counter()-start))
         if zone_ocr is not None:
             start = perf_counter()
-            reading = zone_ocr(image, tessdata_dir=tessdata_dir)
-            values = reading["fields"]
-            methods["ocr_zones"].append(Prediction({k:normal(k,values.get(k)) for k in CORE},
-                                                  elapsed_seconds=perf_counter()-start))
+            zone = intake_from_zone_read(zone_ocr(image, tessdata_dir=tessdata_dir))
+            zone_reads.append(zone)
+            methods["ocr_zones"].append(Prediction(zone.fields, elapsed_seconds=perf_counter()-start))
+        progress(f"Local OCR {index}/{len(rows)}")
+
+    missing_totals = sum(zone.fields.get("total") is None for zone in zone_reads)
+    planned_requests = comparison_requests + (missing_totals if hybrid else 0)
+    if planned_requests > max_requests:
+        raise ValueError(f"OCR found {missing_totals} unresolved totals. The selected methods need "
+                         f"{planned_requests} requests under a cap of {max_requests}. No calls were made.")
+    if hybrid:
+        progress(f"Hybrid preflight: {missing_totals}/{len(rows)} totals need a vision request.")
+
+    def one_image_provider(path, fields):
+        return read_vision((path,), fields)
+
+    for index, image in enumerate(images):
+        primary = methods["ocr"][index]
+        if hybrid:
+            zone = zone_reads[index]
+            local_seconds = methods["ocr_zones"][index].elapsed_seconds
+            started = perf_counter()
+            routed = route_paid_total(image, zone, one_image_provider)
+            metadata = routed.provider_metadata
+            methods["hybrid_paid_total"].append(Prediction(
+                routed.fields, evidence=routed.snippets,
+                elapsed_seconds=local_seconds+perf_counter()-started, requested=bool(routed.requested),
+                error=routed.model_error, usage=metadata.get("usage", {}),
+                image_parts=metadata.get("image_parts", int(bool(routed.requested))),
+                request_bytes=metadata.get("request_bytes", 0), model=metadata.get("served_model"),
+                fingerprint=metadata.get("system_fingerprint"), request_seconds=routed.elapsed_seconds,
+                provisional=bool(routed.model_proposals),
+            ))
+            if routed.model_error:
+                errors[routed.model_error] += 1
         if hosted:
             with TemporaryDirectory(prefix="receipt-views-") as work:
                 full, zones = save_views(image, work)
@@ -466,10 +508,17 @@ def run(root, rows, output_dir, *, tessdata_dir=None, hosted=False,
                 primary, pred_full, pred_zones, require_ocr=True, checks=checks
             ))
             errors.update(p.error for p in (pred_full,pred_zones) if p.error)
-        progress(f"Processed {index}/{len(rows)}")
+        if hosted or hybrid:
+            progress(f"Vision phase {index+1}/{len(rows)}")
     report = {
         "split": rows[0].split,
-        "configured_hosted_model": MODEL if hosted else None,
+        "configured_hosted_model": MODEL if hosted or hybrid else None,
+        "hybrid_preflight": (
+            {"photos": len(rows), "total_missing_after_ocr": missing_totals,
+             "total_available_after_ocr": len(rows)-missing_totals}
+            if zone_ocr is not None else None
+        ),
+        "planned_model_requests": planned_requests,
         "methods": {label: summarize(rows, value) for label,value in methods.items()},
         "paired_full_vs_zones": paired(rows, methods["deepseek_full"], methods["deepseek_zones"]) if hosted else None,
         "redacted_provider_errors": dict(errors),

@@ -1,0 +1,17 @@
+{
+  "dataset": "Seven previously inspected Hong Kong receipt photos",
+  "local_ocr": {
+    "photos": 7,
+    "total_missing_after_ocr": 3,
+    "total_available_after_ocr": 4
+  },
+  "local_paid_total_exact": 4,
+  "local_correct_complete": 3,
+  "eligible_complete": 4,
+  "always_full_image_requests": 7,
+  "hybrid_planned_requests": 3,
+  "mock_http_dispatches": 3,
+  "live_api_requests": 0,
+  "live_hybrid_accuracy": null,
+  "measurement": "Real on-device OCR and mock HTTP. Mock returns null. Individual receipt values omitted."
+}

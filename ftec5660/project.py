@@ -173,6 +173,8 @@ def main():
     run_parser.add_argument("--tessdata-dir", type=Path, help="Directory containing eng and chi_tra for Hong Kong OCR")
     run_parser.add_argument("--vision-provider", choices=("none", "local", "deepseek"), default="none",
                             help="Opt in to a model for unresolved fields; deepseek sends images to its API")
+    run_parser.add_argument("--hk-strategy", choices=("missing-fields", "amount-fallback"),
+                            default="missing-fields", help="Amount fallback reads the footer locally and only asks vision for a missing total")
     run_parser.add_argument("--llama-endpoint", default="http://127.0.0.1:8767")
     run_parser.add_argument("--workers", type=int, choices=range(1, 13), default=4)
     rec = sub.add_parser("record", help="Record a clerk's disposition in the audit register")
@@ -186,14 +188,17 @@ def main():
     try:
         if args.command == "run":
             source = Path(args.receipts)
-            if args.vision_provider != "none" and (args.ocr_profile != "hong-kong" or not source.is_dir()):
-                raise ValueError("A vision provider requires Hong Kong OCR and an image directory.")
+            if (args.vision_provider != "none" or args.hk_strategy != "missing-fields") and (
+                args.ocr_profile != "hong-kong" or not source.is_dir()
+            ):
+                raise ValueError("Vision providers and intake strategies require Hong Kong OCR and an image directory.")
             if not source.is_dir():
                 documents = read_json_receipts(source)
             elif args.ocr_profile == "hong-kong":
                 from hk_intake import choose_provider, read_hk_directory
                 provider = choose_provider(args.vision_provider, args.llama_endpoint)
-                documents = read_hk_directory(source, tessdata_dir=args.tessdata_dir, provider=provider)
+                documents = read_hk_directory(source, tessdata_dir=args.tessdata_dir, provider=provider,
+                                              strategy=args.hk_strategy)
             else:
                 documents = read_images(source, args.ocr_lang, args.workers)
             claims = read_claims(args.claims)

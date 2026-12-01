@@ -14,6 +14,10 @@ A targeted Tesseract reader retries the lower part and then the footer with imag
 
 On the same **seven already seen photos**, paid total stayed at **4/7**, transaction date improved **3/4 to 4/4**, and receipt number improved **1/4 to 4/4**. Exact extraction of all three fields improved **0/4 to 3/4** among the four with all three visible. Neither OCR arm filled an absent date or number on this archive. The data informed the local parser, so this is an exploratory result. [Aggregate result](evaluation/hong_kong/ocr_zone_exploratory.json). Use a fresh test set to measure generalization.
 
+## Paid-total fallback
+
+The [hybrid route](HK_HYBRID.md) keeps the useful date and receipt number from local footer OCR and calls Flash only for an unresolved paid total. Its preflight on the seven archived photos selected three requests.
+
 ## What to compare next
 
 | Arm | What it measures |
