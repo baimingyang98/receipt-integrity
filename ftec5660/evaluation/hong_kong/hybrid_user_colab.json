@@ -1,0 +1,56 @@
+{
+  "provenance": "Results transcribed from user-supplied Colab output screenshots",
+  "reported_on": "2026-12-01",
+  "dataset": "Same seven previously examined Hong Kong receipt photos",
+  "independent_holdout": false,
+  "visible_fields": {
+    "paid_total": 7,
+    "transaction_date": 4,
+    "receipt_number": 4,
+    "all_three": 4
+  },
+  "same_run": {
+    "bilingual_ocr": {
+      "paid_totals_correct": 4,
+      "dates_correct": 3,
+      "receipt_numbers_correct": 1,
+      "all_three_correct": 0,
+      "api_requests": 0
+    },
+    "footer_ocr": {
+      "paid_totals_correct": 4,
+      "dates_correct": 4,
+      "receipt_numbers_correct": 4,
+      "all_three_correct": 3,
+      "populated_three_field_records": 3,
+      "incorrect_populated_three_field_records": 0,
+      "false_fills": 0,
+      "api_requests": 0
+    },
+    "footer_ocr_with_flash_paid_total_fallback": {
+      "requested_model": "deepseek-flash",
+      "paid_totals_correct": 7,
+      "dates_correct": 4,
+      "receipt_numbers_correct": 4,
+      "all_three_correct": 4,
+      "populated_three_field_records": 4,
+      "incorrect_populated_three_field_records": 0,
+      "false_fills": 0,
+      "api_requests": 3,
+      "api_request_failures": 0,
+      "provisional_model_amounts": 3,
+      "prompt_tokens": 3774,
+      "completion_tokens": 71,
+      "total_tokens": 3845,
+      "hybrid_machine_elapsed_seconds": 71.88
+    }
+  },
+  "separate_prior_run": {
+    "workflow": "deepseek-flash whole image for every receipt, all fields requested",
+    "same_seven_photos": true,
+    "paid_totals_correct": 7,
+    "api_requests": 7,
+    "total_tokens": 9767
+  },
+  "limits": "The three model amounts still require clerk verification. Three-field accuracy was not scored in the earlier always-Flash run. The token and request comparison is descriptive across runs with different prompting and cache conditions. Machine time is not clerk review time."
+}

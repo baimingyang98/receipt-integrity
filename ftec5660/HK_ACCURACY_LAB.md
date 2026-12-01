@@ -16,7 +16,7 @@ On the same **seven already seen photos**, paid total stayed at **4/7**, transac
 
 ## Paid-total fallback
 
-The [hybrid route](HK_HYBRID.md) keeps the useful date and receipt number from local footer OCR and calls Flash only for an unresolved paid total. Its preflight on the seven archived photos selected three requests.
+The [hybrid route](HK_HYBRID.md) keeps the useful date and receipt number from local footer OCR and calls Flash only for an unresolved paid total. On the same seven archived photos, a user-run Colab evaluation read 7/7 paid totals and all three scored fields on 4/4 eligible receipts with three live API requests. The model amounts remained provisional.
 
 ## What to compare next
 
