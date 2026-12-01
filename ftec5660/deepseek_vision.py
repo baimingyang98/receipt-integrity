@@ -36,7 +36,11 @@ SYSTEM_PROMPT = (
     "Do not calculate, correct, round, or invent amounts. Use null when a field is missing, "
     "illegible, or ambiguous. Return a single JSON object. In evidence, copy the shortest "
     "visible snippet showing each non-null field and its nearby label when available. "
-    "Return null evidence when there is no support. Avoid unrelated customer or payment details."
+    "Return null evidence when there is no support. Avoid unrelated customer or payment details. "
+    "When two photos are supplied, they are overlapping views of the same receipt in top-to-bottom order. "
+    "Ignore dates about top-ups, expiry and refunds outside the current transaction. "
+    "For a receipt identifier the evidence should include the adjacent merchant receipt or checkout label, "
+    "not a payment terminal, approval code, bank reference, or card suffix."
 )
 
 
@@ -131,11 +135,24 @@ def _decode_fields(response: dict, fields: tuple[str, ...]) -> dict:
         name: usage[name] for name in USAGE_FIELDS if type(usage.get(name)) is int and usage[name] >= 0
     }
     values["model"] = MODEL
+    for name in ("model", "system_fingerprint"):
+        label = _string(response.get(name), 128)
+        if label:
+            values["served_model" if name == "model" else name] = label
     return values
 
 
 def read_vision(path: str | Path, fields: Iterable[str] = FIELDS, *, timeout: float = 40) -> dict:
     """Send one image to DeepSeek and return unverified field candidates and evidence."""
+    return read_vision_images((path,), fields, timeout=timeout)
+
+
+def read_vision_images(paths: Iterable[str | Path], fields: Iterable[str] = FIELDS,
+                       *, timeout: float = 50) -> dict:
+    """Compare one full view or two overlapping zones in a single billed request."""
+    images = tuple(Path(path) for path in paths)
+    if not 1 <= len(images) <= 2:
+        raise ValueError("Supply one full image or two zones of the same receipt.")
     selected = tuple(dict.fromkeys(fields))
     if not selected or set(selected) - set(FIELDS):
         raise ValueError(f"Choose one or more of {', '.join(FIELDS)}.")
@@ -149,7 +166,8 @@ def read_vision(path: str | Path, fields: Iterable[str] = FIELDS, *, timeout: fl
             {"role": "system", "content": SYSTEM_PROMPT},
             {"role": "user", "content": [
                 {"type": "text", "text": _user_prompt(selected)},
-                {"type": "image_url", "image_url": {"url": _image_url(Path(path)), "detail": "high"}},
+                *({"type": "image_url", "image_url": {"url": _image_url(path), "detail": "high"}}
+                  for path in images),
             ]},
         ],
         "response_format": {"type": "json_object"},
@@ -158,13 +176,17 @@ def read_vision(path: str | Path, fields: Iterable[str] = FIELDS, *, timeout: fl
         "max_tokens": 768,
         "stream": False,
     }
+    wire = json.dumps(request, ensure_ascii=False).encode("utf-8")
     response = _read_json(Request(
         ENDPOINT,
-        data=json.dumps(request, ensure_ascii=False).encode("utf-8"),
+        data=wire,
         headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"},
         method="POST",
     ), timeout)
-    return _decode_fields(response, selected)
+    result = _decode_fields(response, selected)
+    result["image_parts"] = len(images)
+    result["request_bytes"] = len(wire)
+    return result
 
 
 def main() -> None:

@@ -1,0 +1,159 @@
+{
+  "split": "development",
+  "configured_hosted_model": null,
+  "methods": {
+    "ocr": {
+      "fields": {
+        "date": {
+          "visible": 4,
+          "exact": 3,
+          "wrong": 0,
+          "missed": 1,
+          "cropped": 3,
+          "not_printed": 0,
+          "unreadable": 0,
+          "unscored": 0,
+          "false_fill_cropped": 0,
+          "false_fill_not_printed": 0,
+          "fill_unreadable": 0,
+          "exact_wilson95": [
+            0.3006,
+            0.9544
+          ]
+        },
+        "total": {
+          "visible": 7,
+          "exact": 4,
+          "wrong": 0,
+          "missed": 3,
+          "cropped": 0,
+          "not_printed": 0,
+          "unreadable": 0,
+          "unscored": 0,
+          "false_fill_cropped": 0,
+          "false_fill_not_printed": 0,
+          "fill_unreadable": 0,
+          "exact_wilson95": [
+            0.2505,
+            0.8418
+          ]
+        },
+        "receipt_number": {
+          "visible": 4,
+          "exact": 1,
+          "wrong": 0,
+          "missed": 3,
+          "cropped": 3,
+          "not_printed": 0,
+          "unreadable": 0,
+          "unscored": 0,
+          "false_fill_cropped": 0,
+          "false_fill_not_printed": 0,
+          "fill_unreadable": 0,
+          "exact_wilson95": [
+            0.0456,
+            0.6994
+          ]
+        }
+      },
+      "photos": 7,
+      "eligible_complete": 4,
+      "correct_complete": 0,
+      "populated_complete": 0,
+      "evaluated_populated_complete": 0,
+      "wrong_complete": 0,
+      "wrong_among_populated_complete": null,
+      "model_requests": 0,
+      "request_errors": 0,
+      "median_request_seconds": null,
+      "median_local_seconds": 3.24,
+      "requested_view_count": 0,
+      "request_bytes_observed": 0,
+      "requests_with_usage": 0,
+      "usage": {},
+      "served_models": [],
+      "system_fingerprints": []
+    },
+    "ocr_zones": {
+      "fields": {
+        "date": {
+          "visible": 4,
+          "exact": 4,
+          "wrong": 0,
+          "missed": 0,
+          "cropped": 3,
+          "not_printed": 0,
+          "unreadable": 0,
+          "unscored": 0,
+          "false_fill_cropped": 0,
+          "false_fill_not_printed": 0,
+          "fill_unreadable": 0,
+          "exact_wilson95": [
+            0.5101,
+            1
+          ]
+        },
+        "total": {
+          "visible": 7,
+          "exact": 4,
+          "wrong": 0,
+          "missed": 3,
+          "cropped": 0,
+          "not_printed": 0,
+          "unreadable": 0,
+          "unscored": 0,
+          "false_fill_cropped": 0,
+          "false_fill_not_printed": 0,
+          "fill_unreadable": 0,
+          "exact_wilson95": [
+            0.2505,
+            0.8418
+          ]
+        },
+        "receipt_number": {
+          "visible": 4,
+          "exact": 4,
+          "wrong": 0,
+          "missed": 0,
+          "cropped": 3,
+          "not_printed": 0,
+          "unreadable": 0,
+          "unscored": 0,
+          "false_fill_cropped": 0,
+          "false_fill_not_printed": 0,
+          "fill_unreadable": 0,
+          "exact_wilson95": [
+            0.5101,
+            1
+          ]
+        }
+      },
+      "photos": 7,
+      "eligible_complete": 4,
+      "correct_complete": 3,
+      "populated_complete": 3,
+      "evaluated_populated_complete": 3,
+      "wrong_complete": 0,
+      "wrong_among_populated_complete": 0.0,
+      "model_requests": 0,
+      "request_errors": 0,
+      "median_request_seconds": null,
+      "median_local_seconds": 2.99,
+      "requested_view_count": 0,
+      "request_bytes_observed": 0,
+      "requests_with_usage": 0,
+      "usage": {},
+      "served_models": [],
+      "system_fingerprints": []
+    }
+  },
+  "paired_full_vs_zones": null,
+  "redacted_provider_errors": {},
+  "metadata": {
+    "evaluation": "Exploratory reuse of seven already-seen archival Hong Kong photos",
+    "tesseract": "5.5.0, English + Traditional Chinese",
+    "external_vision_api_calls": 0,
+    "independent_holdout": false,
+    "individual_labels_published": false
+  }
+}

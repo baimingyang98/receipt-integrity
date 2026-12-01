@@ -27,7 +27,7 @@ The active sheet or CSV needs `claim_id`, `category`, `date` and `amount`. An op
 
 ## Hong Kong receipt follow-up
 
-[Read the real-receipt experiment and setup instructions](HK_EXPERIMENT.md). The HK intake profile can retry local bilingual OCR and optionally call a local Qwen3-VL model for unresolved fields. The workflow keeps model-supplied fields in the clerk’s review queue. The hosted DeepSeek adapter is an explicit alternative.
+[Open the receipt-accuracy Colab and follow-up design](HK_ACCURACY_LAB.md). [Read the real-receipt experiment and setup instructions](HK_EXPERIMENT.md). The HK intake profile can retry local bilingual OCR and optionally call a local Qwen3-VL model for unresolved fields. The workflow keeps model-supplied fields in the clerk’s review queue. The hosted DeepSeek adapter is an explicit alternative.
 
 ## Reproduce the experiment
 
